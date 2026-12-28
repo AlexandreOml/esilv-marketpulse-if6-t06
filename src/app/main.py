@@ -11,7 +11,14 @@ from src.analytics.performance import (
     gap_to_benchmark,
 )
 from src.app.colors import COLORS
-from src.data.loader import clean_prices, load_prices, load_sample
+from src.app.risk_view import (
+    drawdown_figure,
+    quality_block,
+    returns_figure,
+    risk_block,
+)
+from src.data.loader import clean_prices, download_prices, load_sample
+from src.data.quality import quality_report
 
 logger = logging.getLogger(__name__)
 
@@ -21,7 +28,13 @@ def get_prices(force_sample=False):
 
     if not force_sample:
         try:
-            return load_prices(), "Source : Yahoo Finance"
+            raw = download_prices()
+            prices = clean_prices(raw)
+
+            if prices.empty:
+                raise ValueError("Aucune date commune aux trois séries")
+
+            return raw, prices, "Source : Yahoo Finance"
 
         except ValueError as error:
             logger.exception("Données Yahoo Finance invalides")
@@ -32,16 +45,17 @@ def get_prices(force_sample=False):
             reason = "Yahoo Finance indisponible"
 
     try:
-        prices = clean_prices(load_sample())
+        raw = load_sample()
+        prices = clean_prices(raw)
 
         if prices.empty:
             raise ValueError("Échantillon vide")
 
-        return prices, f"DONNÉES D'EXEMPLE — {reason}"
+        return raw, prices, f"DONNÉES D'EXEMPLE — {reason}"
 
     except Exception:
         logger.exception("Échec du chargement hors ligne")
-        return pd.DataFrame(), "Aucune donnée disponible"
+        return pd.DataFrame(), pd.DataFrame(), "Aucune donnée disponible"
 
 
 def filter_period(prices, months):
@@ -122,8 +136,13 @@ def make_cards(prices):
     return cards
 
 
-def create_app(prices, source):
+def create_app(raw, prices, source):
     app = Dash(__name__)
+
+    # rapport de qualité si on a des données
+    quality = []
+    if not prices.empty:
+        quality = quality_block(quality_report(raw, prices))
 
     app.title = "MarketPulse"
 
@@ -165,6 +184,11 @@ def create_app(prices, source):
                                         "label": "Écart avec l'indice",
                                         "value": "gap",
                                     },
+                                    {
+                                        "label": "Rendements journaliers",
+                                        "value": "returns",
+                                    },
+                                    {"label": "Drawdown", "value": "drawdown"},
                                 ],
                                 value="base100",
                                 clearable=False,
@@ -177,6 +201,12 @@ def create_app(prices, source):
             html.Div(id="cards", className="cards"),
             dcc.Graph(id="chart"),
             html.P(id="details"),
+            html.Div(id="risk"),
+            html.Div(quality, id="quality"),
+            html.P(
+                "L'indice est le S&P 500 dividendes réinvestis (^SP500TR), "
+                "son niveau est différent de celui cité dans la presse."
+            ),
             html.P(
                 "Les performances passées ne prédisent pas les performances futures."
             ),
@@ -188,25 +218,38 @@ def create_app(prices, source):
         Output("chart", "figure"),
         Output("cards", "children"),
         Output("details", "children"),
+        Output("risk", "children"),
         Input("period", "value"),
         Input("view", "value"),
     )
     def update_dashboard(months, view):
         selected = filter_period(prices, months)
-        figure = make_figure(selected, view)
 
         if selected.empty:
-            return figure, [], "Aucune donnée disponible"
+            return make_figure(selected, view), [], "Aucune donnée disponible", []
+
+        # graphique et unité selon la vue
+        if view == "returns":
+            figure = returns_figure(selected)
+            unit = "%"
+        elif view == "drawdown":
+            figure = drawdown_figure(selected)
+            unit = "%"
+        elif view == "gap":
+            figure = make_figure(selected, view)
+            unit = "Points"
+        else:
+            figure = make_figure(selected, view)
+            unit = "Base 100"
 
         first = selected.index.min().strftime("%d/%m/%Y")
         last = selected.index.max().strftime("%d/%m/%Y")
-        unit = "Base 100" if view == "base100" else "Points"
 
         details = (
             f"Période : {first} au {last} | Fréquence : journalière | Unité : {unit}"
         )
 
-        return figure, make_cards(selected), details
+        return figure, make_cards(selected), details, risk_block(selected)
 
     return app
 
@@ -216,6 +259,6 @@ if __name__ == "__main__":
     parser.add_argument("--sample", action="store_true")
     args = parser.parse_args()
 
-    prices, source = get_prices(args.sample)
-    app = create_app(prices, source)
+    raw, prices, source = get_prices(args.sample)
+    app = create_app(raw, prices, source)
     app.run(host="127.0.0.1", port=8050, debug=False)

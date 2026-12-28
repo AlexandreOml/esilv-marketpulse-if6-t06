@@ -43,10 +43,11 @@ def test_sample_mode(monkeypatch):
     def forbidden():
         pytest.fail("Yahoo Finance ne doit pas être appelé")
 
-    monkeypatch.setattr(dashboard, "load_prices", forbidden)
+    monkeypatch.setattr(dashboard, "download_prices", forbidden)
 
-    prices, source = dashboard.get_prices(force_sample=True)
+    raw, prices, source = dashboard.get_prices(force_sample=True)
 
+    assert not raw.empty
     assert not prices.empty
     assert "DONNÉES D'EXEMPLE" in source
 
@@ -55,10 +56,11 @@ def test_yahoo_fallback(monkeypatch):
     def unavailable():
         raise ConnectionError("Yahoo indisponible")
 
-    monkeypatch.setattr(dashboard, "load_prices", unavailable)
+    monkeypatch.setattr(dashboard, "download_prices", unavailable)
 
-    prices, source = dashboard.get_prices()
+    raw, prices, source = dashboard.get_prices()
 
+    assert not raw.empty
     assert not prices.empty
     assert "DONNÉES D'EXEMPLE" in source
 
@@ -67,10 +69,11 @@ def test_no_data(monkeypatch):
     def unavailable():
         raise ConnectionError("Données indisponibles")
 
-    monkeypatch.setattr(dashboard, "load_prices", unavailable)
+    monkeypatch.setattr(dashboard, "download_prices", unavailable)
     monkeypatch.setattr(dashboard, "load_sample", unavailable)
 
-    prices, source = dashboard.get_prices()
+    raw, prices, source = dashboard.get_prices()
 
+    assert raw.empty
     assert prices.empty
     assert "Aucune donnée disponible" in source

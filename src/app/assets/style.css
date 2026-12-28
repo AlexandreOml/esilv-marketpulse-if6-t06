@@ -88,3 +88,22 @@ h1 {
         grid-template-columns: 1fr;
     }
 }
+
+/* tableau de risque */
+#risk table {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+}
+
+#risk th,
+#risk td {
+    padding: 10px;
+    border-bottom: 1px solid #dbe3ec;
+    text-align: right;
+}
+
+#risk th:first-child,
+#risk td:first-child {
+    text-align: left;
+}
