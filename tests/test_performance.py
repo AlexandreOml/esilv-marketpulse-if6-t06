@@ -3,9 +3,9 @@ import pytest
 
 from src.analytics.performance import (
     base_100,
+    cumulative_performance,
     daily_returns,
-    gap_with_index,
-    total_return,
+    gap_to_benchmark,
 )
 
 prices = pd.DataFrame(
@@ -24,8 +24,8 @@ def test_daily_returns():
 
 
 # amazon passe de 200 à 250
-def test_total_return():
-    result = total_return(prices)["Amazon"]
+def test_cumulative_performance():
+    result = cumulative_performance(prices)["Amazon"]
     assert result == pytest.approx(0.25)
 
 
@@ -37,8 +37,8 @@ def test_base_100():
 
 
 # amazon bat l'indice, alphabet non
-def test_gap_with_index():
-    result = gap_with_index(prices)
+def test_gap_to_benchmark():
+    result = gap_to_benchmark(prices)
     assert result["Amazon"] == pytest.approx(15)
     assert result["Alphabet"] == pytest.approx(-6)
 
@@ -46,10 +46,10 @@ def test_gap_with_index():
 # aucun cours
 def test_empty_prices():
     with pytest.raises(ValueError, match="Aucun cours"):
-        total_return(pd.DataFrame())
+        cumulative_performance(pd.DataFrame())
 
 
 # indice absent
 def test_missing_index():
     with pytest.raises(ValueError, match="S&P 500"):
-        gap_with_index(prices.drop(columns="S&P 500"))
+        gap_to_benchmark(prices.drop(columns="S&P 500"))

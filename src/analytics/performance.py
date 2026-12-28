@@ -15,7 +15,7 @@ def daily_returns(prices):
 
 
 # rendement sur toute la période
-def total_return(prices):
+def cumulative_performance(prices):
     check_prices(prices)
     return prices.iloc[-1] / prices.iloc[0] - 1
 
@@ -27,9 +27,9 @@ def base_100(prices):
 
 
 # écart avec l'indice en points
-def gap_with_index(prices):
+def gap_to_benchmark(prices):
     check_prices(prices)
-    returns = total_return(prices)
+    returns = cumulative_performance(prices)
     index_return = returns["S&P 500"]
     return (returns.drop("S&P 500") - index_return) * 100
 
@@ -44,6 +44,6 @@ if __name__ == "__main__":
         }
     )
     print("Performance cumulée, en %")
-    print((total_return(prices) * 100).round(2))
+    print((cumulative_performance(prices) * 100).round(2))
     print("Écart avec l'indice, en points")
-    print(gap_with_index(prices).round(2))
+    print(gap_to_benchmark(prices).round(2))
