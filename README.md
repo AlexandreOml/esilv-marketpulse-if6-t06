@@ -71,3 +71,17 @@ Les cours hors ligne sont dans `data/sample_prices.csv` et vont du 28/12/2021 au
 - Le niveau de `^SP500TR` est différent de celui du S&P 500 cité dans la presse.
 - Sur trois mois, il y a peu de séances : les indicateurs de risque sont à lire avec prudence.
 - Les performances passées ne prédisent pas les suivantes. Ce projet n'est pas un conseil en investissement.
+
+## Conclusion
+
+Sur un an, du 24/12/2025 au 24/12/2026, seule Amazon a battu l'indice :
+
+| Série | Performance | Écart avec l'indice | Volatilité annualisée | Drawdown maximal |
+|---|---|---|---|---|
+| S&P 500 | +8,45 % | – | 15,8 % | −11,6 % |
+| Amazon | +18,00 % | +9,55 points | 35,0 % | −19,6 % |
+| Alphabet | −6,49 % | −14,94 points | 34,9 % | −34,7 % |
+
+Les deux actions ont été plus de deux fois plus volatiles que l'indice. Pour Amazon, ce risque a été récompensé. Pour Alphabet, il ne l'a pas été : l'action a perdu de la valeur et a connu la plus forte baisse des trois.
+
+Ces chiffres viennent des cours hors ligne. Ils changent avec la période choisie et les cours du jour.
