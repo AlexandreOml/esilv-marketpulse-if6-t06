@@ -99,7 +99,7 @@ Les Pull Requests associées permettent de retrouver les contributions et les re
 | [#9](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/9) | Ajouter rendements, risque et qualité au dashboard | M3 | Alexandre | Nicolas | [#22](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/pull/22) |
 | [#10](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/10) | Tester les interactions du dashboard | M3 | Alexandre | Nhu | [#23](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/pull/23) |
 | [#11](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/11) | Documenter et vérifier un clone propre | M4 | Lucas | Nhu | [#24](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/pull/24) |
-| [#12](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/12) | Publier la version de remise | M4 | Nicolas | Alexandre | 
+| [#12](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/12) | Publier la version de remise | M4 | Nicolas | Alexandre | [#25](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/pull/25)
 
 ## 10. Lancement et tests
 
