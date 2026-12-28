@@ -60,7 +60,7 @@ Les quatre premiers sont demandés par le sujet. Les quatre autres sont facultat
 
 ## 6. Dashboard
 
-Une seule page. En haut, le titre, la source des données et les filtres. Au milieu, une carte par série avec sa performance et son écart avec l'indice, suivie du graphique. En bas, le tableau des performances et du risque, les dates, les unités et le rapport de qualité.
+Une seule page. En haut, le titre, la source des données et les filtres. Au milieu, une carte par série avec sa performance et son écart avec l'indice, suivie du graphique. En bas, les dates, les unités, le tableau de risque et le rapport de qualité.
 
 L'utilisateur choisit la période (3 mois, 6 mois, 1 an, 3 ans ou 5 ans) et la vue du graphique (base 100, écart avec l'indice, rendements journaliers ou drawdown). Si Yahoo Finance ne répond pas ou si une série manque, un message l'explique.
 
@@ -109,4 +109,4 @@ bash scripts/run.sh --sample
 bash scripts/check.sh
 ```
 
-`run.sh` lance le dashboard et arrive avec l'Issue #8. L'option `--sample` sert à travailler sans internet. `check.sh` lance Ruff et pytest, comme la CI.
+`run.sh` lance le dashboard. L'option `--sample` sert à travailler sans internet. `check.sh` lance Ruff et pytest, comme la CI.
