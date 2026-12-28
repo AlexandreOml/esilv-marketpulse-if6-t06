@@ -5,10 +5,11 @@ from dash import html
 from src.analytics.performance import daily_returns
 from src.analytics.risk import beta, correlation, drawdown, volatility
 from src.app.colors import COLORS
+from src.data.loader import TICKERS
 
 # une phrase simple par indicateur
 EXPLANATIONS = {
-    "Volatilité": "Plus elle est élevée, plus le cours bouge fort d'un jour à l'autre",
+    "Volatilité annualisée": "Plus elle est élevée, plus le cours bouge fort d'un jour à l'autre",
     "Drawdown max": "Si on avait acheté au plus haut, c'est le plus qu'on aurait pu perdre",
     "Bêta": "Quand l'indice prend 1 %, l'action prend en moyenne ce pourcentage",
     "Corrélation": "Proche de 1, l'action suit l'indice ; proche de 0, il n'y a pas de lien net",
@@ -20,7 +21,7 @@ def risk_table(prices):
     worst = drawdown(prices).min()
     return pd.DataFrame(
         {
-            "Volatilité": volatility(prices),
+            "Volatilité annualisée": volatility(prices),
             "Drawdown max": worst,
             "Bêta": beta(prices),
             "Corrélation": correlation(prices),
@@ -69,7 +70,7 @@ def risk_block(prices):
         html.Tr(
             [
                 html.Th("Série"),
-                html.Th("Volatilité"),
+                html.Th("Volatilité annualisée"),
                 html.Th("Drawdown max"),
                 html.Th("Bêta"),
                 html.Th("Corrélation"),
@@ -82,7 +83,7 @@ def risk_block(prices):
             html.Tr(
                 [
                     html.Td(name),
-                    html.Td(show_percent(row["Volatilité"])),
+                    html.Td(show_percent(row["Volatilité annualisée"])),
                     html.Td(show_percent(row["Drawdown max"])),
                     html.Td(show_number(row["Bêta"])),
                     html.Td(show_number(row["Corrélation"])),
@@ -99,4 +100,9 @@ def risk_block(prices):
 def quality_block(report):
     dates = f"Du {report['first_date']:%d/%m/%Y} au {report['last_date']:%d/%m/%Y}"
     counts = f"{report['received']} séances reçues, {report['kept']} gardées, {report['removed']} retirées"
-    return html.Div([html.H2("Qualité des données"), html.P(dates), html.P(counts)])
+    lines = []
+    for ticker, count in report["missing"].items():
+        lines.append(html.P(f"{TICKERS[ticker]} : {count} valeurs manquantes"))
+    return html.Div(
+        [html.H2("Qualité des données"), html.P(dates), html.P(counts), html.Div(lines)]
+    )

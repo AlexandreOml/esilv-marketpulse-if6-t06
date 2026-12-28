@@ -120,13 +120,13 @@ def make_cards(prices):
         if name == "S&P 500":
             gap_text = "Indice de référence"
         else:
-            gap_text = f"Écart : {gaps[name]:+.2f} points"
+            gap_text = f"Écart : {gaps[name]:+.2f} points".replace(".", ",")
 
         cards.append(
             html.Div(
                 [
                     html.H3(name),
-                    html.H2(f"{value:+.2f} %", className=color),
+                    html.H2(f"{value:+.2f} %".replace(".", ","), className=color),
                     html.P(gap_text),
                 ],
                 className="performance-card",
