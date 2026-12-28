@@ -1,6 +1,13 @@
 import pandas as pd
 
-from src.app.risk_view import EXPLANATIONS, risk_table
+from src.app.risk_view import (
+    EXPLANATIONS,
+    quality_block,
+    risk_block,
+    risk_table,
+    show_number,
+    show_percent,
+)
 
 prices = pd.DataFrame(
     {"S&P 500": [100, 110, 99], "Amazon": [100, 120, 96], "Alphabet": [100, 105, 99.75]}
@@ -18,3 +25,32 @@ def test_risk_table():
 def test_explanations():
     table = risk_table(prices)
     assert list(EXPLANATIONS) == list(table.columns)
+
+
+# virgule française et tiret si vide
+def test_show_values():
+    assert show_percent(-0.2) == "-20,0 %"
+    assert show_number(2) == "2,00"
+    assert show_percent(float("nan")) == "–"
+    assert show_number(float("nan")) == "–"
+
+
+# les chiffres d'amazon sont sur la page
+def test_risk_block():
+    text = str(risk_block(prices))
+    assert "-20,0 %" in text
+    assert "2,00" in text
+
+
+# le nombre de séances retirées est sur la page
+def test_quality_block():
+    report = {
+        "received": 5,
+        "kept": 3,
+        "removed": 2,
+        "first_date": pd.Timestamp("2026-01-05"),
+        "last_date": pd.Timestamp("2026-01-07"),
+    }
+    text = str(quality_block(report))
+    assert "2 retirées" in text
+    assert "05/01/2026" in text
