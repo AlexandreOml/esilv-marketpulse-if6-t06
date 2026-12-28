@@ -10,15 +10,10 @@ from src.analytics.performance import (
     cumulative_performance,
     gap_to_benchmark,
 )
+from src.app.colors import COLORS
 from src.data.loader import clean_prices, load_prices, load_sample
 
 logger = logging.getLogger(__name__)
-
-COLORS = {
-    "S&P 500": "#64748b",
-    "Amazon": "#f59e0b",
-    "Alphabet": "#2563eb",
-}
 
 
 def get_prices(force_sample=False):
@@ -223,4 +218,4 @@ if __name__ == "__main__":
 
     prices, source = get_prices(args.sample)
     app = create_app(prices, source)
-    app.run(host="0.0.0.0", port=8050, debug=False)
+    app.run(host="127.0.0.1", port=8050, debug=False)
