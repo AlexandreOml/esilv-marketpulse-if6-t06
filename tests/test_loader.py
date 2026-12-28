@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from src.data.loader import clean_prices
+from src.data.loader import clean_prices, load_prices
 
 # dates dans le désordre, le 5 en double, un cours manquant le 7
 raw = pd.DataFrame(
@@ -45,3 +45,37 @@ def test_invalid_price(price):
 def test_missing_ticker():
     with pytest.raises(ValueError):
         clean_prices(raw.drop(columns="GOOGL"))
+
+
+# Vérifie qu'une erreur s'affiche si Yahoo ne renvoie rien
+def test_empty_download(monkeypatch):
+    monkeypatch.setattr("yfinance.download", lambda *args, **kwargs: pd.DataFrame())
+    with pytest.raises(ValueError, match="aucune donnée"):
+        load_prices()
+
+
+# Vérifie que les cours de Yahoo sont nettoyés
+def test_download(monkeypatch):
+    data = pd.concat({"Close": raw}, axis=1)
+    monkeypatch.setattr("yfinance.download", lambda *args, **kwargs: data)
+    prices = load_prices()
+    assert list(prices.columns) == ["S&P 500", "Amazon", "Alphabet"]
+    assert len(prices) == 2
+
+
+# Vérifie que l'erreur donne le nom de la série vide
+def test_empty_ticker(monkeypatch):
+    data = pd.concat({"Close": raw.assign(GOOGL=None)}, axis=1)
+    monkeypatch.setattr("yfinance.download", lambda *args, **kwargs: data)
+    with pytest.raises(ValueError, match="Série manquante : GOOGL"):
+        load_prices()
+
+
+# Vérifie qu'une erreur s'affiche si aucune date n'est commune
+def test_no_common_date(monkeypatch):
+    wrong = raw.tail(2).copy()
+    wrong["GOOGL"] = [None, 23]
+    data = pd.concat({"Close": wrong}, axis=1)
+    monkeypatch.setattr("yfinance.download", lambda *args, **kwargs: data)
+    with pytest.raises(ValueError, match="Aucune date commune"):
+        load_prices()
