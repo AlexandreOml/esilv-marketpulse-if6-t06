@@ -42,15 +42,17 @@ def test_risk_block():
     assert "2,00" in text
 
 
-# le nombre de séances retirées est sur la page
+# séances retirées et valeurs manquantes sur la page
 def test_quality_block():
     report = {
         "received": 5,
         "kept": 3,
         "removed": 2,
+        "missing": {"AMZN": 1, "GOOGL": 0},
         "first_date": pd.Timestamp("2026-01-05"),
         "last_date": pd.Timestamp("2026-01-07"),
     }
     text = str(quality_block(report))
     assert "2 retirées" in text
     assert "05/01/2026" in text
+    assert "Amazon : 1 valeurs manquantes" in text
