@@ -136,8 +136,9 @@ def test_no_data_page():
 
 
 # les menus sont bien reliés à la page
-def test_menus(year_prices):
-    app = dashboard.create_app(year_prices, year_prices, "test")
+def test_menus():
+    raw, prices, source = dashboard.get_prices(force_sample=True)
+    app = dashboard.create_app(raw, prices, source)
     names = []
     for callback in app.callback_map.values():
         for menu in callback["inputs"]:
