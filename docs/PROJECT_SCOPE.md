@@ -84,21 +84,22 @@ Nous ne faisons ni temps réel, ni prévision, ni conseil en investissement, ni 
 ## 9. Backlog
 
 Les critères d'acceptation sont dans chaque Issue.
+Les Pull Requests associées permettent de retrouver les contributions et les reviews.
 
-| Issue | Sujet | Jalon | Développeur | Reviewer |
-|---|---|---|---|---|
-| [#1](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/1) | Cadrer le projet et initialiser le dépôt | M0-M1 | Alexandre | Nicolas |
-| [#2](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/2) | Mettre en place la CI | M1 | Nicolas | Nhu |
-| [#3](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/3) | Charger et nettoyer les trois séries | M2 | Lucas | Alexandre |
-| [#4](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/4) | Comparer deux instruments à l'indice | M2 | Nhu | Lucas |
-| [#5](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/5) | Tester le téléchargement Yahoo sans connexion | M2 | Lucas | Nhu |
-| [#6](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/6) | Produire un rapport de qualité des données | M2 | Nhu | Nicolas |
-| [#7](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/7) | Calculer les indicateurs de risque | M2 | Alexandre | Lucas |
-| [#8](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/8) | Afficher le dashboard de base | M3 | Nicolas | Alexandre |
-| [#9](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/9) | Ajouter rendements, risque et qualité au dashboard | M3 | Alexandre | Nicolas |
-| [#10](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/10) | Tester les interactions du dashboard | M3 | Alexandre | Nhu |
-| [#11](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/11) | Documenter et vérifier un clone propre | M4 | Lucas | Nhu |
-| [#12](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/12) | Publier la version de remise | M4 | Nicolas | Alexandre |
+| Issue | Sujet | Jalon | Développeur | Reviewer | Pull Requests |
+|---|---|---|---|---|---|
+| [#1](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/1) | Cadrer le projet et initialiser le dépôt | M0-M1 | Alexandre | Nicolas | [#13](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/pull/13) |
+| [#2](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/2) | Mettre en place la CI | M1 | Nicolas | Nhu | [#15](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/pull/15) |
+| [#3](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/3) | Charger et nettoyer les trois séries | M2 | Lucas | Alexandre | [#16](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/pull/16) |
+| [#4](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/4) | Comparer deux instruments à l'indice | M2 | Nhu | Lucas | [#17](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/pull/17), [#19](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/pull/19) |
+| [#5](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/5) | Tester le téléchargement Yahoo sans connexion | M2 | Lucas | Nhu | [#21](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/pull/21) |
+| [#6](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/6) | Produire un rapport de qualité des données | M2 | Nhu | Nicolas | [#18](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/pull/18) |
+| [#7](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/7) | Calculer les indicateurs de risque | M2 | Alexandre | Lucas | [#14](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/pull/14) |
+| [#8](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/8) | Afficher le dashboard de base | M3 | Nicolas | Alexandre | [#20](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/pull/20) |
+| [#9](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/9) | Ajouter rendements, risque et qualité au dashboard | M3 | Alexandre | Nicolas | [#22](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/pull/22) |
+| [#10](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/10) | Tester les interactions du dashboard | M3 | Alexandre | Nhu | [#23](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/pull/23) |
+| [#11](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/11) | Documenter et vérifier un clone propre | M4 | Lucas | Nhu | [#24](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/pull/24) |
+| [#12](https://github.com/AlexandreOml/esilv-marketpulse-if6-t06/issues/12) | Publier la version de remise | M4 | Nicolas | Alexandre | 
 
 ## 10. Lancement et tests
 
