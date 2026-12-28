@@ -63,9 +63,19 @@ def test_download(monkeypatch):
     assert len(prices) == 2
 
 
+# Vérifie que l'erreur donne le nom de la série vide
+def test_empty_ticker(monkeypatch):
+    data = pd.concat({"Close": raw.assign(GOOGL=None)}, axis=1)
+    monkeypatch.setattr("yfinance.download", lambda *args, **kwargs: data)
+    with pytest.raises(ValueError, match="Série manquante : GOOGL"):
+        load_prices()
+
+
 # Vérifie qu'une erreur s'affiche si aucune date n'est commune
 def test_no_common_date(monkeypatch):
-    data = pd.concat({"Close": raw.tail(1)}, axis=1)
+    wrong = raw.tail(2).copy()
+    wrong["GOOGL"] = [None, 23]
+    data = pd.concat({"Close": wrong}, axis=1)
     monkeypatch.setattr("yfinance.download", lambda *args, **kwargs: data)
     with pytest.raises(ValueError, match="Aucune date commune"):
         load_prices()

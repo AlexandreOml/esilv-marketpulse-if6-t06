@@ -30,7 +30,7 @@ def load_sample():
 # garde les dates communes aux trois séries
 def clean_prices(raw):
     for ticker in TICKERS:
-        if ticker not in raw.columns:
+        if ticker not in raw.columns or raw[ticker].isna().all():
             raise ValueError(f"Série manquante : {ticker}")
 
     prices = raw[list(TICKERS)].rename(columns=TICKERS)
