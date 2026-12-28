@@ -136,6 +136,35 @@ def make_cards(prices):
     return cards
 
 
+# contenu de la page selon la période et la vue
+def update_page(prices, months, view):
+    selected = filter_period(prices, months)
+
+    if selected.empty:
+        return make_figure(selected, view), [], "Aucune donnée disponible", []
+
+    # graphique et unité selon la vue
+    if view == "returns":
+        figure = returns_figure(selected)
+        unit = "%"
+    elif view == "drawdown":
+        figure = drawdown_figure(selected)
+        unit = "%"
+    elif view == "gap":
+        figure = make_figure(selected, view)
+        unit = "Points"
+    else:
+        figure = make_figure(selected, view)
+        unit = "Base 100"
+
+    first = selected.index.min().strftime("%d/%m/%Y")
+    last = selected.index.max().strftime("%d/%m/%Y")
+
+    details = f"Période : {first} au {last} | Fréquence : journalière | Unité : {unit}"
+
+    return figure, make_cards(selected), details, risk_block(selected)
+
+
 def create_app(raw, prices, source):
     app = Dash(__name__)
 
@@ -223,33 +252,7 @@ def create_app(raw, prices, source):
         Input("view", "value"),
     )
     def update_dashboard(months, view):
-        selected = filter_period(prices, months)
-
-        if selected.empty:
-            return make_figure(selected, view), [], "Aucune donnée disponible", []
-
-        # graphique et unité selon la vue
-        if view == "returns":
-            figure = returns_figure(selected)
-            unit = "%"
-        elif view == "drawdown":
-            figure = drawdown_figure(selected)
-            unit = "%"
-        elif view == "gap":
-            figure = make_figure(selected, view)
-            unit = "Points"
-        else:
-            figure = make_figure(selected, view)
-            unit = "Base 100"
-
-        first = selected.index.min().strftime("%d/%m/%Y")
-        last = selected.index.max().strftime("%d/%m/%Y")
-
-        details = (
-            f"Période : {first} au {last} | Fréquence : journalière | Unité : {unit}"
-        )
-
-        return figure, make_cards(selected), details, risk_block(selected)
+        return update_page(prices, months, view)
 
     return app
 
