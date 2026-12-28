@@ -1,5 +1,7 @@
 import pandas as pd
 
+from src.data.loader import clean_prices, load_sample
+
 
 def check_prices(prices):
     if prices.empty:
@@ -35,14 +37,9 @@ def gap_to_benchmark(prices):
 
 
 if __name__ == "__main__":
-    # cours inventés, en attendant ceux de Lucas
-    prices = pd.DataFrame(
-        {
-            "S&P 500": [5000, 5200, 5500],
-            "Amazon": [200, 180, 250],
-            "Alphabet": [100, 105, 104],
-        }
-    )
+    # dernière année de l'extrait hors ligne
+    prices = clean_prices(load_sample())
+    prices = prices[prices.index >= prices.index[-1] - pd.DateOffset(years=1)]
     print("Performance cumulée, en %")
     print((cumulative_performance(prices) * 100).round(2))
     print("Écart avec l'indice, en points")
