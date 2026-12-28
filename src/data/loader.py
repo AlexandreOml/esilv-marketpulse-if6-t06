@@ -4,7 +4,6 @@ import yfinance as yf
 TICKERS = {"^SP500TR": "S&P 500", "AMZN": "Amazon", "GOOGL": "Alphabet"}
 
 
-# Permet de telecharger les prix des actions depuis Yahoo finance et les nettoyer
 # télécharge cinq ans de cours ajustés, sans la séance du jour
 def download_prices():
     today = pd.Timestamp.now(tz="America/New_York").date()
@@ -38,6 +37,7 @@ def clean_prices(raw):
     prices = prices.sort_index()
     prices = prices[~prices.index.duplicated(keep="last")]
     prices = prices.dropna()
+    prices = prices[(prices > 0).all(axis=1)]
     return prices
 
 

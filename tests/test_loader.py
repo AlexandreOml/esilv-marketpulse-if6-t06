@@ -32,6 +32,15 @@ def test_missing_price():
     assert pd.Timestamp("2026-01-07") not in prices.index
 
 
+# Vérifie qu'une date avec un cours nul ou négatif est supprimée
+@pytest.mark.parametrize("price", [0, -5])
+def test_invalid_price(price):
+    wrong = raw.copy()
+    wrong.loc["2026-01-06", "AMZN"] = price
+    prices = clean_prices(wrong)
+    assert pd.Timestamp("2026-01-06") not in prices.index
+
+
 # Vérifie qu'une erreur s'affiche s'il manque une série
 def test_missing_ticker():
     with pytest.raises(ValueError):
