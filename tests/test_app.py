@@ -77,3 +77,69 @@ def test_no_data(monkeypatch):
     assert raw.empty
     assert prices.empty
     assert "Aucune donnée disponible" in source
+
+
+# cours inventés sur un an
+@pytest.fixture
+def year_prices():
+    dates = pd.to_datetime(
+        ["2025-01-02", "2025-06-02", "2025-11-03", "2025-12-01", "2026-01-02"]
+    )
+    return pd.DataFrame(
+        {
+            "S&P 500": [100, 110, 105, 115, 120],
+            "Amazon": [100, 120, 90, 110, 130],
+            "Alphabet": [100, 95, 105, 100, 90],
+        },
+        index=dates,
+    )
+
+
+# changer la période change toute la page
+def test_change_period(year_prices):
+    figure1, cards1, details1, risk1 = dashboard.update_page(year_prices, 3, "base100")
+    figure2, cards2, details2, risk2 = dashboard.update_page(year_prices, 12, "base100")
+    assert len(figure1.data[0].x) == 3
+    assert len(figure2.data[0].x) == 5
+    assert "03/11/2025" in details1
+    assert "02/01/2025" in details2
+    assert str(cards1) != str(cards2)
+    assert str(risk1) != str(risk2)
+
+
+# changer la vue change le graphique et l'unité
+def test_change_view(year_prices):
+    units = {"base100": "Base 100", "gap": "Points", "returns": "%", "drawdown": "%"}
+    titles = []
+    for view, unit in units.items():
+        figure, cards, details, risk = dashboard.update_page(year_prices, 12, view)
+        titles.append(figure.layout.yaxis.title.text)
+        assert len(figure.data) == 3
+        assert len(cards) == 3
+        assert details.endswith(unit)
+        assert "Volatilité" in str(risk)
+    assert titles == [
+        "Base 100",
+        "Écart avec l'indice (points)",
+        "Rendement en %",
+        "Baisse en %",
+    ]
+
+
+# la page le dit quand il n'y a pas de données
+def test_no_data_page():
+    figure, cards, details, risk = dashboard.update_page(pd.DataFrame(), 12, "base100")
+    assert len(figure.data) == 0
+    assert cards == []
+    assert details == "Aucune donnée disponible"
+    assert risk == []
+
+
+# les menus sont bien reliés à la page
+def test_menus(year_prices):
+    app = dashboard.create_app(year_prices, year_prices, "test")
+    names = []
+    for callback in app.callback_map.values():
+        for menu in callback["inputs"]:
+            names.append(menu["id"])
+    assert names == ["period", "view"]
