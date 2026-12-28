@@ -1,4 +1,4 @@
-# volatilité sur un an
+# volatilité annualisée
 def volatility(prices):
     returns = prices.pct_change()
     return returns.std() * 252**0.5
